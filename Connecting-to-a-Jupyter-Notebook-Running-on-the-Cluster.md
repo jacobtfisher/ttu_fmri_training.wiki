@@ -5,7 +5,7 @@ To connect to a Jupyter Notebook running on the cluster, you'll need to complete
 3. You should now be on the instance. You'll see something like this if you logged in correctly:
 ![Quanah Login](https://i.imgur.com/YVVEU5G.png)
 
-4. Open a Jupyter lab instance using the command `jupyter lab --port:8888`. The port that you use isn't too important as long as you remember which port that you opened the notebook on. You'll notice that the terminal prints out a few pieces of information. One of them should look something like:
+4. Open a Jupyter lab instance using the command `jupyter lab --port=8888`. The port that you use isn't too important as long as you remember which port that you opened the notebook on. You'll notice that the terminal prints out a few pieces of information. One of them should look something like:
 
 ```
 
