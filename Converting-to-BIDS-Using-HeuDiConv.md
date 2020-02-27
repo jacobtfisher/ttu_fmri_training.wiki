@@ -65,11 +65,11 @@ usage: heudiconv [-h] [--version]
                  [--dcmconfig DCMCONFIG][-q {SLURM,None}] [--queue-args QUEUE_ARGS]
 ```
 
-For now, we will just worry about the `-d`, `-s`, and `-c`, `-p`, and `-o` flags. These enable you to tell heudiconv:
+For now, we will just worry about the `-d`, `-s`, and `-c`, `-f`, and `-o` flags. These enable you to tell heudiconv:
 - Where your DICOM directory is (`-d`)
 - What your list of subjects is (`-s`)
 - What you should use to convert (`-c`)
-- Where your `heuristic.py` file is (`-p`). For now, we will just use the default `convertall` heuristic.
+- Where your `heuristic.py` file is (`-f`). For now, we will just use the default `convertall` heuristic.
 - Where you want heudiconv to put your converted files (`-o`). 
 
 We will also pass it the `--overwrite` flag so it won't throw an error if the directory isn't empty.
@@ -77,7 +77,7 @@ We will also pass it the `--overwrite` flag so it won't throw an error if the di
 Your command will look something like this:
 
 ```
-heudiconv -d DICOMDIR -s 01 02 03 -c none -p convertall -o heudiconv_temp --overwrite
+heudiconv -d DICOMDIR/sub-{subject}/* -s 01 02 03 -c none -f convertall -o heudiconv_temp --overwrite
 ```
 
 When you run this command, it should create a hidden folder in heudiconv_temp called `.heudiconv`. This directory contains the `dicominfo.tsv` file that you will need to create your heuristic file. 
