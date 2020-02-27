@@ -26,5 +26,23 @@ To convert from DICOM to BIDS-formatted `.nii` files, we are going to complete t
 - Correct any necessary errors and re-run across the whole dataset. 
 - Conduct some manual clean-up. 
 
+## Downloading and installing HeuDiConv
+
+We can install HeuDiConv and dcm2niix using `conda`. To install both in one go, make sure your environment of choice is active and enter the following command:
+```
+conda install -c conda-forge heudiconv dcm2niix
+```
+This command goes to a special conda repository called conda-forge and downloads, unpacks, and installs these two packages. 
+
+## Arrange DICOM files for HeuDiConv
+In order for HeuDiConv to be able to run on your DICOMS, they need to be arranged by subject, with each folder containing all of the raw DICOMS from the whole scanning session. 
+```
+DICOMDIR
+|- sub-01
+|--|- {DICOM FILES}
+|- sub-02
+|--|- {DICOM FILES}
+...
+```
 
  
