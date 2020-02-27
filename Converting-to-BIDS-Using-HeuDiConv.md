@@ -13,7 +13,7 @@ Within each `sub-` folder are folders for each of the imaging modalities taken d
 # Converting to BIDS using HeuDiConv
 There are a number of tools that can be used to convert a dataset to meet the BIDS specifications. These include [dcm2bids](https://github.com/cbedetti/Dcm2Bids), [bidskit](https://github.com/jmtyszka/bidskit), and [bidsify](https://github.com/NILAB-UvA/bidsify). My personal favorite is the Heuristic DICOM Coverter [HeuDiConv](https://github.com/nipy/heudiconv). 
 
-HeuDiConv converts from DICOM to `.nii` format, and reorganizes the dataset to meet BIDS specifications in the process. HeuDiConv uses a program called [dcm2niix](https://github.com/rordenlab/dcm2niix) to do the actual conversion from DICOM to `.nii`, and uses a `heuristic.py` file as a script to correctly generate and sort files into folders based on certain parameters. 
+HeuDiConv converts from DICOM to `.nii` format, and reorganizes the dataset to meet BIDS specifications in the process. HeuDiConv uses a program called [dcm2niix](https://github.com/rordenlab/dcm2niix) to do the actual conversion from DICOM to `.nii`, and uses a `heuristic.py` file as a script to correctly generate and sort files into folders based on certain parameters. HeuDiConv reads these parameters from the metadata header of the DICOM files.
 
 For an excellent tutorial overview of HeuDiConv, you can check out [this page](http://reproducibility.stanford.edu/bids-tutorial-series-part-2a/)
 
@@ -36,13 +36,48 @@ This command goes to a special conda repository called conda-forge and downloads
 
 ## Arrange DICOM files for HeuDiConv
 In order for HeuDiConv to be able to run on your DICOMS, they need to be arranged by subject, with each folder containing all of the raw DICOMS from the whole scanning session. 
+
 ```
 DICOMDIR
-|- sub-01
-|--|- {DICOM FILES}
-|- sub-02
-|--|- {DICOM FILES}
+├── sub-01
+│   └── {DICOM FILES}
+├── sub-02
+│   └── {DICOM FILES}
 ...
 ```
 
- 
+This can be easily done using scripting if you'd rather not do it manually, but you could also do it manually and move it to the cluster after it's organized. 
+
+## Conduct a dry-run of HeuDiConv to get DICOM header info
+Once your DICOM files are arranged, you can run heudiconv on the dataset to have it read in the DICOM headers that you can use to generate your `heuristic.py` file.
+
+Here are the flags that you can pass to heudiconv. For a description of what each of these options does, you can read the [docs](https://readthedocs.org/projects/heudiconv/downloads/pdf/latest/)
+
+```
+usage: heudiconv [-h] [--version]
+                 [-d DICOM_DIR_TEMPLATE | --files [FILES [FILES ...]]]
+                 [-s [SUBJS [SUBJS ...]]] [-c {dcm2niix,none}] [-o OUTDIR][-l LOCATOR] [-a CONV_OUTDIR] 
+                 [--anon-cmd ANON_CMD][-f HEURISTIC] [-p] [-ss SESSION] [-b] 
+                 [--overwrite][--datalad] [--dbg]
+                 [--command {heuristics,heuristic-info,ls,populate-templates,sanitize-˓→jsons,treat-jsons}]
+                 [-g {studyUID,accession_number}] 
+                 [--minmeta][--random-seed RANDOM_SEED] 
+                 [--dcmconfig DCMCONFIG][-q {SLURM,None}] [--queue-args QUEUE_ARGS]
+```
+
+For now, we will just worry about the `-d`, `-s`, and `-c`, `-p`, and `-o` flags. These enable you to tell heudiconv:
+- Where your dicom directory is (`-d`)
+- What your list of subjects is (`-s`)
+- What you should use to convert (`-c`)
+- Where your `heuristic.py` file is (`-p`). For now we will just use the default `convertall` heuristic.
+- Where you want heudiconv to put your converted files (`-o`). 
+
+We will also pass it the `--overwrite` flag so it won't throw an error if the directory isn't empty.
+
+Your command will look something like this:
+
+```
+heudiconv -d DICOMDIR -s 01 02 03 -c none -p convertall -o heudiconv_temp --overwrite
+```
+
+When you run this command, it should create a hidden folder in heudiconv_temp called `.heudiconv`. This directory contains the `dicominfo.tsv` file that you will need to create your heuristic file. 
