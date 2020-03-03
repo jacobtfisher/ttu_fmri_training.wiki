@@ -4,3 +4,4 @@ In this wiki you'll find various information related to the software packages, w
 
 - [Running a Jupyter Notebook on the TTU Cluster](https://github.com/jacobtfisher/TTU_fMRI_training/wiki/Connecting-to-a-Jupyter-Notebook-Running-on-the-Cluster)
 - [Converting to BIDS Using HeuDiConv](https://github.com/jacobtfisher/TTU_fMRI_training/wiki/Converting-to-BIDS-Using-HeuDiConv)
+- [Running fMRIPrep on the Cluster using Singularity](https://github.com/jacobtfisher/TTU_fMRI_training/wiki/Pre-Processing-Data-with-fMRIPrep)
