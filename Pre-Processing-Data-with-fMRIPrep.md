@@ -30,4 +30,25 @@ $ singularity run --cleanenv fmriprep.simg \
 
 Here, the `--cleanenv` command ensures that the container initiates its own clean computing environment rather than using variables set on the host machine (e.g. for Python or Python packages). 
 
-## 
+## Defining Environment variables
+
+It is possible to define environment variables scoped within the container by using the `SINGULARITYENV_*` command, in combination with `--cleanenv`. For example, we can set the `FreeSurfer` license variable (for more information about the FreeSurfer License see [here](https://fmriprep.readthedocs.io/en/stable/usage.html#fs-license)) as follows:
+
+```
+$ export SINGULARITYENV_FS_LICENSE=$HOME/.freesurfer.txt
+$ singularity exec --cleanenv fmriprep.simg env | grep FS_LICENSE
+```
+
+The first command will add the FreeSurfer license to the singularity environment. The second command will check to make sure the license has been entered correctly. You should get an output something like the following
+
+```
+FS_LICENSE=/path/to/freesurfer/license/.freesurfer.txt
+```
+
+## Exposing the Data to the Container
+
+[TBD]
+
+For troubleshooting the process of running fMRIPrep in a singularity container see [this link]
+
+As we can see, the export in the first line tells Singularity to set a corresponding environment variable of the same name after dropping the prefix SINGULARITYENV_.
