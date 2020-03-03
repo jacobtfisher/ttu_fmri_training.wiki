@@ -51,6 +51,4 @@ FS_LICENSE=/path/to/freesurfer/license/.freesurfer.txt
 
 ## Troubleshooting 
 
-For troubleshooting the process of running fMRIPrep in a singularity container see [this link]
-
-As we can see, the export in the first line tells Singularity to set a corresponding environment variable of the same name after dropping the prefix SINGULARITYENV_.
+For troubleshooting the process of running fMRIPrep in a singularity container see [this link](https://fmriprep.readthedocs.io/en/stable/singularity.html#troubleshooting)
