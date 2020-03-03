@@ -1,5 +1,33 @@
 `fMRIPrep` is a standardized pipeline for preprocessing fMRI data that is robust to variations in scan acquisition protocols and provides easily interpretable and comprehensive error and output reporting. 
 
-`fMRIPrep` performs basic processing steps (coregistration, normalization, unwarping, noise component extraction, segmentation, skullstripping etc.) providing outputs that can be easily submitted to a variety of group-level analyses, including task-based or resting-state fMRI, graph theory measures, surface or volume-based statistics, etc.
+fMRIPrep performs basic processing steps (coregistration, normalization, unwarping, noise component extraction, segmentation, skullstripping etc.) providing outputs that can be easily submitted to a variety of group-level analyses, including task-based or resting-state fMRI, graph theory measures, surface or volume-based statistics, etc. fMRIPrep uses BIDS input and provides BIDS-compatible output. 
 
-For a more comprehensive overview of fMRIPrep, please read the [documentation](https://fmriprep.readthedocs.io/en/stable/) for the package, as well as the associated [manuscript](https://www.nature.com/articles/s41592-018-0235-4). 
+For a more comprehensive overview of fMRIPrep, please read the [documentation](https://fmriprep.readthedocs.io/en/stable/) for the package, as well as the associated [manuscript](https://www.nature.com/articles/s41592-018-0235-4). Pay special attention to the [workflows](https://fmriprep.readthedocs.io/en/latest/workflows.html) that fMRIPrep uses during pre-processing. 
+
+In order to run fMRIPrep on the cluster, we will need to use a program called [Singlularity](https://sylabs.io/guides/3.4/user-guide/) that will package all of the items needed for a scientific workflow (software and libraries, data, etc). This will require a couple of extra steps, but it should be relatively straightforward once it's set up. 
+
+## Creating the Singlularity Container
+In order to create the singularity container that will run fMRIPrep, we will need to log onto a worker node on the cluster (see instructions [here](https://github.com/jacobtfisher/TTU_fMRI_training/wiki/Connecting-to-a-Jupyter-Notebook-Running-on-the-Cluster#steps-to-connect-to-jupyter-on-a-queue-worker-node)).
+ 
+Once you are logged onto the worker node, enter the following command: 
+
+```
+singularity build /my_images/fmriprep-<version>.simg docker://poldracklab/fmriprep:<version>
+```
+
+where `<version>` is the version of fMRIPrep that you want to run (typically `latest` is fine).
+
+## Running the Singularity Container
+
+Once the container has been constructed, we will need to run the container using the `singularity run` command from the command line. 
+
+```
+$ singularity run --cleanenv fmriprep.simg \
+    path/to/data/dir path/to/output/dir \
+    participant \
+    --participant-label label
+```
+
+Here, the `--cleanenv` command ensures that the container initiates its own clean computing environment rather than using variables set on the host machine (e.g. for Python or Python packages). 
+
+## 
