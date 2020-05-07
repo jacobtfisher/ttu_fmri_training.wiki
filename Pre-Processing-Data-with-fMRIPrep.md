@@ -47,7 +47,46 @@ FS_LICENSE=/path/to/freesurfer/license/.freesurfer.txt
 
 ## Exposing the Data to the Container
 
-[TBD]
+In order to get the container to see the data, and any other files that we want to give it, we have to "expose" the directories to the container so that the processes happening in the container can see the data. We do this in the command to run the sigularity container:
+
+```bash
+singularity run --cleanenv collab_files/my_images/fmriprep-latest.simg \
+    collab_files/bids_nii collab_files/preproc \
+    participant \
+    --participant-label 01 --nthreads 16 --fs-no-reconall --fd-spike-threshold .5 --use-aroma \ 
+    -w collab_files/preproc/fmriprep_work 
+``` 
+
+Here, we've specified that the data live in `collab_files/bids_nii`, and that we want the finished results to output to `collab_files/preproc`. 
+
+We also have to set some fmriprep-specific variables after the `participant` flag. These includ:
+- `participant_label` - here just `01` since we are only running one subject
+- `nthreads` - the number of threads that we want to allocate for this participant. 16 is a good number, but you can go higher to speed it up.
+- `fs-no-reconall` - this disables the `reconall` function within `freesurfer`, a submodule within fmriprep. It's cool because it gives you really pretty 3d maps of the cortex. It's not cool because it takes > 24hrs per subject to run. I typically leave it off.
+- `fd-spike-threshold` - the threshold at which to let you know that there has been a spike in _framewise displacement_, an indicator of a motion artifact.
+- `use-aroma` - Indicates that we should use `AROMA` as our motion correction algorithm. It's the current standard. It takes awhile (~2-3 hrs per subject) but it's good at providing motion confounds. 
+
+Finally, we set the working directory with the `-w` flag. 
+
+In order to run this container on the cluster in parallel, we will need to slightly modify the script, adding the necessary metadata for `SGE` to know what to do. 
+
+```bash
+#!/bin/bash
+#$ -V
+#$ -cwd
+#$ -S /bin/bash
+#$ -N fmriprep
+#$ -o logs/fmriprep/subject_$TASK_ID.out
+#$ -e logs/fmriprep/subject_$TASK_ID.out
+#$ -m be -M jacob.taylor.fisher@gmail.com
+#$ -q omni
+#$ -pe mpi 72
+#$ -P quanah
+#$ -t 1-30
+
+singularity run --cleanenv collab_files/my_images/fmriprep-latest.simg collab_files/bids_nii collab_files/preproc participant --participant-label 01 --nthreads 16 --fs-no-reconall --fd-spike-threshold .5 --use-aroma -w collab_files/preproc/fmriprep_work
+```
+You can look up the function of each of these flags in the TTU cluster documentation [here](https://www.depts.ttu.edu/hpcc/userguides/general_guides/job_submission.php).
 
 ## Troubleshooting 
 
