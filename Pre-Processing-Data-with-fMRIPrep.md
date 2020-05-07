@@ -88,6 +88,20 @@ singularity run --cleanenv collab_files/my_images/fmriprep-latest.simg collab_fi
 ```
 You can look up the function of each of these flags in the TTU cluster documentation [here](https://www.depts.ttu.edu/hpcc/userguides/general_guides/job_submission.php).
 
+## Checking fMRIPrep Outputs
+
+One of the nicest things about fmriprep is that it gives you a host of information regarding the quality of your MRI data and the preprocessing that was applied. These live in the html files in the fmriprep output folder. In order to view these files in your local browser, you need to start up an http server on the cluster, and then tunnel to the port that is exposed on the server. 
+
+### On the cluster:
+1. Navigate to the folder where the fmriprep outputs are stored (`/lustre/scratch/mzielins/collab_files/preproc/fmriprep`)
+2. Start an HTTP server by typing `python -m http.server`. This will start a server on port `8000`. 
+
+### On your computer
+1. Open a terminal and type `SSH -NL 8000:localhost:8000 {eraider}@quanah.hpcc.ttu.edu
+2. Navigate to your browser and type in `http://localhost:8000`
+
+This should give you a list of files that you can click on. Any of the `sub-{}.html` files should be fine.
+
 ## Troubleshooting 
 
 For troubleshooting the process of running fMRIPrep in a singularity container see [this link](https://fmriprep.readthedocs.io/en/stable/singularity.html#troubleshooting)
