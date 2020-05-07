@@ -97,7 +97,7 @@ One of the nicest things about fmriprep is that it gives you a host of informati
 2. Start an HTTP server by typing `python -m http.server`. This will start a server on port `8000`. 
 
 ### On your computer
-1. Open a terminal and type `SSH -NL 8000:localhost:8000 {eraider}@quanah.hpcc.ttu.edu
+1. Open a terminal and type `SSH -NL 8000:localhost:8000 {eraider}@quanah.hpcc.ttu.edu`
 2. Navigate to your browser and type in `http://localhost:8000`
 
 This should give you a list of files that you can click on. Any of the `sub-{}.html` files should be fine.
