@@ -1,4 +1,4 @@
-[Termius](https://termius.com/) is a cross platform SSH client that allows you to set up SSH profiles and quickly access remote servers. Using Termius makes accessing the cluster much easier once it's set up.
+[Termius](https://termius.com/) is a cross platform SSH client that allows you to set up SSH profiles and quickly access remote servers. Using Termius makes accessing the cluster much easier once it's set up. You don't need to be logged into the VPN, and you can connect with one click. 
 
 ## Download and install Termius 
 Follow the steps listed [here](https://docs.termius.com/installation).
